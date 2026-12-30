@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>XERSSZZ — TCP Kontrol Paneli</title>
+<meta name="description" content="XERSSZZ TCP botu için anime temalı kontrol paneli: 5 kişilik takım kur, oyunculara istek gönder, emote yönet." />
+<meta property="og:title" content="XERSSZZ TCP — Kontrol Paneli" />
+<meta property="og:description" content="Takımını kur, istekleri gönder, emote'ları yönet. Tek panelden bot kontrolü." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050508'/%3E%3Cpath d='M18 4 8 17h6l-1 11 11-14h-7z' fill='%23e6edf5'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#c4ced9" />
+      <stop offset="70%" stop-color="#7d8791" />
+      <stop offset="100%" stop-color="#e8eef5" />
+    </linearGradient>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 19v-1.5A4.5 4.5 0 0 0 11.5 13h-5A4.5 4.5 0 0 0 2 17.5V19"/><circle cx="9" cy="7" r="3.4"/><path d="M17.5 4.6a3.4 3.4 0 0 1 0 6.6"/><path d="M22 19v-1.4a4.4 4.4 0 0 0-3.3-4.2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.11A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.11A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.7h.08A1.7 1.7 0 0 0 10.1 3.14V3a2 2 0 1 1 4 0v.11a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.3 9v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.49 1.03z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.5 5.5L20 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.7 7 9.5 4.1-1.8 7-5.3 7-9.5V6z"/><path d="m9.5 12 1.8 1.8L15 10"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4 8.5a13 13 0 0 1 16 0M7 12.2a8.5 8.5 0 0 1 10 0M10 15.9a4 4 0 0 1 4 0"/><circle cx="12" cy="19.5" r="1"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3.2-6.9M21 4v5h-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21 19H3z"/><path d="M12 9.5v4M12 16.4v.2"/></symbol>
+    <symbol id="i-loader" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9" /></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 16 4-4-4-4M20 12H9"/></symbol>
+  </defs>
+</svg>
+
+<div class="atmos" aria-hidden="true">
+  <video class="atmos__video" autoplay muted loop playsinline preload="auto" poster="assets/anime-bg-poster.webp">
+    <source src="assets/anime-bg.mp4" type="video/mp4" />
+  </video>
+  <div class="atmos__vscrim"></div>
+  <div class="atmos__city"></div>
+  <div class="atmos__veil"></div>
+  <div class="orb orb--cyan"></div>
+  <div class="orb orb--magenta"></div>
+  <div class="orb orb--violet"></div>
+  <div class="atmos__grid"></div>
+  <div class="atmos__scan"></div>
+</div>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<!-- ══════════ LOGIN ══════════ -->
+<section class="screen login" id="screen-login">
+  <div class="login__intro">
+    <div class="login__brand">
+      <span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+      <span class="brand__text">
+        <span class="brand__name">XERSSZZ</span>
+        <span class="brand__sub">TCP Control</span>
+      </span>
+    </div>
+
+    <div class="login__wordmark">XERSSZZ</div>
+    <span class="eyebrow">Free Fire TCP · kontrol paneli</span>
+    <h1 class="login__title">Takımını kur,<br /><span class="grad">kontrolü eline al.</span></h1>
+    <p class="login__lede">Botunu tek panelden yönet. Oyuncu ID'lerini gir, 5 kişilik kadroyu saniyeler içinde kur; istekleri, emote'ları ve tüm akışı canlı izle.</p>
+
+    <div class="chips">
+      <span class="chip"><svg aria-hidden="true"><use href="#i-users"/></svg> 5 kişilik takım</span>
+      <span class="chip"><svg aria-hidden="true"><use href="#i-send"/></svg> Toplu istek</span>
+      <span class="chip"><svg aria-hidden="true"><use href="#i-spark"/></svg> 421 emote</span>
+      <span class="chip"><svg aria-hidden="true"><use href="#i-wifi"/></svg> Canlı log</span>
+    </div>
+  </div>
+
+  <div class="panel login__card">
+    <h2>Panele giriş</h2>
+    <p>Bot hesabını bağla, kontrol merkezi açılsın.</p>
+
+    <form class="stack" id="login-form" novalidate>
+      <div class="field">
+        <label for="login-uid">Bot UID</label>
+        <input class="input" id="login-uid" inputmode="numeric" autocomplete="off" placeholder="Örn. 8600183454" value="8600183454" />
+      </div>
+      <div class="field">
+        <label for="login-token">Erişim anahtarı</label>
+        <input class="input" id="login-token" type="password" autocomplete="off" placeholder="Bot hesabının şifresi" value="D892EF26312F8569D6C2C35FF3B683265EFFEEA95A4057428BF01102142EF69E" />
+      </div>
+      <div class="field">
+        <label for="login-region">Bölge</label>
+        <select class="select" id="login-region">
+          <option value="EU" selected>Europe (EU)</option>
+          <option value="TR">Türkiye (TR)</option>
+          <option value="ME">Middle East (ME)</option>
+          <option value="BD">Bangladesh (BD)</option>
+          <option value="IND">India (IND)</option>
+          <option value="PK">Pakistan (PK)</option>
+          <option value="SG">Singapore (SG)</option>
+          <option value="ID">Indonesia (ID)</option>
+          <option value="BR">Brazil (BR)</option>
+        </select>
+      </div>
+      <p class="error-text" id="login-error" role="alert"></p>
+      <button class="btn btn--primary btn--block" type="submit" id="btn-login">
+        <svg class="icon" aria-hidden="true"><use href="#i-power"/></svg>
+        Panele bağlan
+      </button>
+      <div class="bridge-state" id="bridge-state">
+        <span class="b-dot" aria-hidden="true"></span>
+        <span id="bridge-text">Köprü kontrol ediliyor</span>
+      </div>
+      <div class="hint">
+        <svg aria-hidden="true"><use href="#i-info"/></svg>
+        <span>Bot hesabının UID ve şifresiyle bağlan; takım, davet ve emote paketleri doğrudan TCP üzerinden gönderilir.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ══════════ APP ══════════ -->
+<div class="app" id="app" hidden>
+  <header class="topbar">
+    <div class="topbar__left">
+      <button class="btn btn--ghost btn--sm burger" id="btn-burger" aria-label="Menüyü aç" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <span class="topbar__title" id="topbar-title">Kontrol Merkezi</span>
+      <span class="pill pill--live" id="mode-pill"><svg class="icon" style="width:12px;height:12px" aria-hidden="true"><use href="#i-bolt"/></svg> <span id="mode-text">TCP canlı</span></span>
+    </div>
+    <div class="topbar__right">
+      <span class="pill pill--live"><span class="dot"></span><span class="label">Bot çevrimiçi</span></span>
+      <div class="user">
+        <span class="user__id" id="user-uid">UID 8600183454</span>
+        <span class="user__avatar" aria-hidden="true">XA</span>
+        <button class="btn btn--ghost btn--sm" id="btn-logout" aria-label="Çıkış yap" style="border:0;padding:6px">
+          <svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+      <span class="brand__text">
+        <span class="brand__name">XERSSZZ</span>
+        <span class="brand__sub">TCP Control</span>
+      </span>
+    </div>
+
+    <nav class="nav" aria-label="Ana menü">
+      <span class="nav__label">Yönetim</span>
+      <button class="nav__item is-active" data-view="dashboard" data-title="Kontrol Merkezi">
+        <svg aria-hidden="true"><use href="#i-grid"/></svg> Panel
+      </button>
+      <button class="nav__item" data-view="team" data-title="Takım Oluştur">
+        <svg aria-hidden="true"><use href="#i-users"/></svg> Takım Kur
+      </button>
+      <button class="nav__item" data-view="emotes" data-title="Emote Kütüphanesi">
+        <svg aria-hidden="true"><use href="#i-spark"/></svg> Emote'lar
+      </button>
+      <button class="nav__item" data-view="tasks" data-title="Görevler">
+        <svg aria-hidden="true"><use href="#i-list"/></svg> Görevler
+      </button>
+      <span class="nav__label">Sistem</span>
+      <button class="nav__item" data-view="settings" data-title="Ayarlar">
+        <svg aria-hidden="true"><use href="#i-gear"/></svg> Ayarlar
+      </button>
+    </nav>
+
+    <div class="sidebar__foot">
+      <div class="botcard">
+        <div class="botcard__row">
+          <div>
+            <div class="botcard__name">XERSSZZ-01</div>
+            <div class="botcard__meta" id="side-region">ME · TCP</div>
+          </div>
+          <span class="pill pill--live" style="padding:4px 8px"><span class="dot"></span></span>
+        </div>
+        <div class="meter">
+          <div class="meter__head"><span>SOKET</span><span id="side-socket">96%</span></div>
+          <div class="meter__bar"><div class="meter__fill" id="side-socket-bar" style="width:96%"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter__head"><span>GECİKME</span><span id="side-ping">42 ms</span></div>
+          <div class="meter__bar"><div class="meter__fill" id="side-ping-bar" style="width:34%"></div></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ── Dashboard ── -->
+    <section class="view is-active" id="view-dashboard" aria-labelledby="h-dashboard">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Canlı sistem</span>
+          <h1 id="h-dashboard">Kontrol Merkezi</h1>
+          <p>Hoş geldin. Bot bağlı, istek kuyruğu boş. Aşağıdan hızlıca 5 kişilik takım kurabilirsin.</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--ghost" id="btn-refresh">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Yenile
+          </button>
+          <button class="btn btn--primary" data-goto="team">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Takım kur
+          </button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <article class="panel stat">
+          <div class="stat__top">
+            <span class="stat__label">Bağlı hesap</span>
+            <span class="stat__icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+          </div>
+          <div class="stat__value" id="stat-account">8600183454</div>
+          <div class="stat__foot"><span class="up">●</span> Doğrulandı · <span id="stat-region">ME</span> bölgesi</div>
+        </article>
+
+        <article class="panel stat">
+          <div class="stat__top">
+            <span class="stat__label">Gecikme</span>
+            <span class="stat__icon"><svg aria-hidden="true"><use href="#i-wifi"/></svg></span>
+          </div>
+          <div class="stat__value"><span id="stat-ping">—</span><small>ms</small></div>
+          <div class="stat__foot"><span class="up">canlı</span> köprü gecikmesi</div>
+          <svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 34 L20 28 L40 30 L60 20 L80 24 L100 16 L120 19 L140 11 L160 15 L180 8 L200 12" fill="none" stroke="#cfd9e4" stroke-width="1.6" opacity=".8"/>
+          </svg>
+        </article>
+
+        <article class="panel stat">
+          <div class="stat__top">
+            <span class="stat__label">Aktif görev</span>
+            <span class="stat__icon"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
+          </div>
+          <div class="stat__value"><span id="stat-active">0</span><small>/ 12</small></div>
+          <div class="stat__foot">Kuyrukta bekleyen yok</div>
+        </article>
+
+        <article class="panel stat">
+          <div class="stat__top">
+            <span class="stat__label">Gönderilen istek</span>
+            <span class="stat__icon"><svg aria-hidden="true"><use href="#i-send"/></svg></span>
+          </div>
+          <div class="stat__value"><span id="stat-sent">0</span></div>
+          <div class="stat__foot">bu oturumda gönderilen</div>
+        </article>
+      </div>
+
+      <div class="dash-grid">
+        <article class="panel card">
+          <div class="card__head">
+            <div>
+              <h2>Hızlı takım kur</h2>
+              <p>ID'leri gir, bot kadroyu anında toplasın</p>
+            </div>
+            <button class="btn btn--ghost btn--sm" data-goto="team">Gelişmiş</button>
+          </div>
+          <div class="quick-slots">
+            <label class="qslot"><span class="qslot__n">01 · KURUCU</span><input inputmode="numeric" placeholder="ID" data-quick="0" aria-label="1. oyuncu ID" /></label>
+            <label class="qslot"><span class="qslot__n">02</span><input inputmode="numeric" placeholder="ID" data-quick="1" aria-label="2. oyuncu ID" /></label>
+            <label class="qslot"><span class="qslot__n">03</span><input inputmode="numeric" placeholder="ID" data-quick="2" aria-label="3. oyuncu ID" /></label>
+            <label class="qslot"><span class="qslot__n">04</span><input inputmode="numeric" placeholder="ID" data-quick="3" aria-label="4. oyuncu ID" /></label>
+            <label class="qslot"><span class="qslot__n">05</span><input inputmode="numeric" placeholder="ID" data-quick="4" aria-label="5. oyuncu ID" /></label>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+            <span style="font-size:var(--text-xs);color:var(--muted)">Yalnızca ID girdiğin oyuncular kadroya eklenir.</span>
+            <button class="btn btn--primary" id="btn-quick-create">
+              <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Takımı kur
+            </button>
+          </div>
+          <div class="mini-stats" style="margin-top:16px">
+            <div class="mini"><div class="mini__k">Kadro</div><div class="mini__v">5 kişi</div></div>
+            <div class="mini"><div class="mini__k">Emote</div><div class="mini__v" id="quick-emote">ak</div></div>
+            <div class="mini"><div class="mini__k">Bekleme</div><div class="mini__v">0.8s</div></div>
+          </div>
+        </article>
+
+        <article class="panel card">
+          <div class="card__head">
+            <div>
+              <h2>Canlı akış</h2>
+              <p>Sunucu olayları</p>
+            </div>
+            <span class="pill pill--live" style="padding:4px 10px"><span class="dot"></span> Canlı</span>
+          </div>
+          <div class="terminal">
+            <div class="terminal__bar">
+              <span class="terminal__lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              xersszz@socket
+            </div>
+            <div class="terminal__body" id="live-log" role="log" aria-live="polite" aria-label="Canlı olay akışı"></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="dash-grid" style="margin-top:16px">
+        <article class="panel card">
+          <div class="card__head">
+            <div>
+              <h2>Aktif operatör</h2>
+              <p>Panel oturumun</p>
+            </div>
+            <span class="pill">Yetkili</span>
+          </div>
+          <div class="operator">
+            <div class="operator__img" role="img" aria-label="Anime siber operatör illüstrasyonu"></div>
+            <div>
+              <div class="operator__role">Squad Operator</div>
+              <div class="operator__name" id="op-name">Arjin</div>
+              <p class="operator__bio">Panel sahibi. Takım kurma, istek gönderme ve emote yetkileri açık. Oturum bölgesi: <span id="op-region">ME</span>.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel card">
+          <div class="card__head">
+            <div>
+              <h2>Sistem durumu</h2>
+              <p>Bot kaynakları</p>
+            </div>
+            <span class="mono" style="font-size:var(--text-xs);color:var(--muted)" id="uptime">00:14:32</span>
+          </div>
+          <div class="bars">
+            <div>
+              <div class="meter__head"><span>İŞLEMCİ</span><span>18%</span></div>
+              <div class="meter__bar"><div class="meter__fill" style="width:18%"></div></div>
+            </div>
+            <div>
+              <div class="meter__head"><span>BELLEK</span><span>412 MB</span></div>
+              <div class="meter__bar"><div class="meter__fill" style="width:46%;background:linear-gradient(90deg,var(--violet),var(--magenta))"></div></div>
+            </div>
+            <div>
+              <div class="meter__head"><span>PAKET AKIŞI</span><span>1.2k/s</span></div>
+              <div class="meter__bar"><div class="meter__fill" style="width:72%;background:linear-gradient(90deg,var(--mint),var(--cyan))"></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── Team builder ── -->
+    <section class="view" id="view-team" aria-labelledby="h-team">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Squad builder</span>
+          <h1 id="h-team">Takım oluştur</h1>
+          <p>Oyuncu ID'lerini yaz, kaç kişilik kadro kuracağını seç. Bot istekleri sırayla gönderir ve sonucu koduyla birlikte verir.</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--ghost" id="btn-clear-team">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Temizle
+          </button>
+        </div>
+      </div>
+
+      <div class="builder">
+        <div class="panel card">
+          <div class="card__head">
+            <div>
+              <h2>Kadro</h2>
+              <p>En az 2, en fazla 5 oyuncu</p>
+            </div>
+            <div class="seg" id="team-size" role="group" aria-label="Takım boyutu">
+              <button data-size="2">2</button>
+              <button data-size="3">3</button>
+              <button data-size="4">4</button>
+              <button data-size="5" class="is-active">5</button>
+            </div>
+          </div>
+
+          <div class="slots" id="slots"></div>
+
+          <p style="font-size:var(--text-xs);color:var(--muted);margin-top:12px;display:flex;gap:6px;align-items:center">
+            <svg class="icon" style="width:14px;height:14px;color:var(--cyan)" aria-hidden="true"><use href="#i-info"/></svg>
+            İlk slot takım kurucusudur. Boş bırakılan slotlar kadroya eklenmez.
+          </p>
+
+          <div class="divider"></div>
+
+          <div class="section-label">İstek ayarları</div>
+          <div class="switch-row">
+            <div class="switch-row__text">
+              <strong>Arkadaşlık isteği gönder</strong>
+              <span>Oyuncular botu arkadaş olarak ekler</span>
+            </div>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Arkadaşlık isteği gönder" data-toggle="friend"></button>
+          </div>
+          <div class="switch-row">
+            <div class="switch-row__text">
+              <strong>Takım daveti gönder</strong>
+              <span>Kadro davetleri oyunculara iletilir</span>
+            </div>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Takım daveti gönder" data-toggle="invite"></button>
+          </div>
+          <div class="switch-row">
+            <div class="switch-row__text">
+              <strong>Emote gönder</strong>
+              <span>Kadroya seçilen emote'u gönderir</span>
+            </div>
+            <button class="switch" role="switch" aria-checked="true" aria-label="Emote gönder" data-toggle="emote"></button>
+          </div>
+          <div class="switch-row">
+            <div class="switch-row__text">
+              <strong>Karşılama mesajı</strong>
+              <span>Sohbete kısa bir karşılama bırakır</span>
+            </div>
+            <button class="switch" role="switch" aria-checked="false" aria-label="Karşılama mesajı" data-toggle="welcome"></button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="section-label">Emote</div>
+          <button class="emote-pick" id="emote-select" type="button">
+            <span class="emote-tile" id="emote-tile">A</span>
+            <span>
+              <span class="emote-pick__name" id="emote-name">ak</span><br />
+              <span class="emote-pick__id" id="emote-id">909000063</span>
+            </span>
+            <span class="emote-pick__chev"><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></span>
+          </button>
+
+          <div class="divider"></div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="delay">İstekler arası bekleme</label>
+              <div class="slider-wrap">
+                <input type="range" id="delay" min="0.2" max="5" step="0.1" value="0.8" />
+                <span class="slider-val" id="delay-val">0.8s</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="team-note">Takım notu (opsiyonel)</label>
+              <input class="input" id="team-note" placeholder="Örn. akşam turnuvası" maxlength="40" />
+            </div>
+          </div>
+
+          <button class="btn btn--primary btn--block" id="btn-create-team" style="margin-top:20px">
+            <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Takımı kur ve istekleri gönder
+          </button>
+        </div>
+
+        <div class="panel card console">
+          <div class="card__head">
+            <div>
+              <h2>İşlem konsolu</h2>
+              <p>Paket düzeyinde ilerleme</p>
+            </div>
+            <span class="pill" id="proc-state">Hazır</span>
+          </div>
+
+          <div class="proc">
+            <div class="ring">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="track" cx="50" cy="50" r="42"></circle>
+                <circle class="prog" id="ring-prog" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"></circle>
+              </svg>
+              <span class="ring__val" id="ring-val">0%</span>
+            </div>
+            <div class="proc__meta">
+              <h3 id="proc-title">Sistem hazır</h3>
+              <p id="proc-sub">Kadroyu doldurup takımı kur.</p>
+            </div>
+          </div>
+
+          <div class="log-list" id="proc-log" role="log" aria-live="polite" aria-label="İşlem adımları"></div>
+          <div id="proc-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Emotes ── -->
+    <section class="view" id="view-emotes" aria-labelledby="h-emotes">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Kütüphane</span>
+          <h1 id="h-emotes">Emote kütüphanesi</h1>
+          <p>Botun gönderebileceği emote'lar. Bir tanesine dokun, takım kurarken otomatik seçili gelsin.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input class="input" id="emote-search" type="search" placeholder="Emote ara: ak, scar, dragon..." aria-label="Emote ara" />
+        </div>
+        <span class="pill" id="emote-count">421 emote</span>
+        <button class="btn btn--ghost btn--sm" id="btn-send-selected">
+          <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg> Seçileni gönder
+        </button>
+      </div>
+
+      <div class="emote-grid" id="emote-grid"></div>
+      <div style="text-align:center;margin-top:20px">
+        <button class="btn btn--ghost" id="btn-more-emotes">Daha fazla yükle</button>
+      </div>
+    </section>
+
+    <!-- ── Tasks ── -->
+    <section class="view" id="view-tasks" aria-labelledby="h-tasks">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Geçmiş</span>
+          <h1 id="h-tasks">Görevler</h1>
+          <p>Kurulan takımlar ve gönderilen isteklerin kaydı.</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--ghost" data-goto="team">Yeni takım</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Takım kodu</th><th>Oyuncular</th><th>Emote</th><th>İstekler</th><th>Durum</th><th>Saat</th></tr>
+          </thead>
+          <tbody id="tasks-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── Settings ── -->
+    <section class="view" id="view-settings" aria-labelledby="h-settings">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Yapılandırma</span>
+          <h1 id="h-settings">Ayarlar</h1>
+          <p>Bot kimliği, bölge ve davranış ayarları. Değişiklikler yalnızca bu oturumda tutulur.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="panel card">
+          <div class="card__head"><div><h2>Bot kimliği</h2><p>Temel bağlantı bilgileri</p></div></div>
+          <div class="set-list">
+            <div class="field">
+              <label for="set-uid">Bot UID</label>
+              <input class="input" id="set-uid" value="8600183454" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="set-admin">Yetkili UID</label>
+              <input class="input" id="set-admin" value="3448218502" inputmode="numeric" />
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="set-region">Bölge</label>
+                <select class="select" id="set-region">
+                  <option selected>EU</option><option>TR</option><option>ME</option><option>BD</option><option>IND</option><option>PK</option><option>SG</option><option>ID</option><option>BR</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="set-prefix">Komut ön eki</label>
+                <input class="input" id="set-prefix" value="/" maxlength="2" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="set-api">Bot API adresi</label>
+              <input class="input" id="set-api" value="https://panel.example.com/bot" readonly />
+            </div>
+          </div>
+          <button class="btn btn--primary" id="btn-save-settings" style="margin-top:20px">Ayarları kaydet</button>
+        </div>
+
+        <div class="panel card">
+          <div class="card__head"><div><h2>Davranış</h2><p>İstek ve bildirim tercihleri</p></div></div>
+          <div>
+            <div class="switch-row">
+              <div class="switch-row__text"><strong>Otomatik kabul</strong><span>Gelen takım davetlerini otomatik onayla</span></div>
+              <button class="switch" role="switch" aria-checked="false" aria-label="Otomatik kabul" data-toggle="auto"></button>
+            </div>
+            <div class="switch-row">
+              <div class="switch-row__text"><strong>Sessiz mod</strong><span>Sohbet bildirimlerini gizle</span></div>
+              <button class="switch" role="switch" aria-checked="true" aria-label="Sessiz mod" data-toggle="silent"></button>
+            </div>
+            <div class="switch-row">
+              <div class="switch-row__text"><strong>Emote döngüsü</strong><span>Kadro kurulduktan sonra emote'u tekrarla</span></div>
+              <button class="switch" role="switch" aria-checked="false" aria-label="Emote döngüsü" data-toggle="loop"></button>
+            </div>
+            <div class="switch-row">
+              <div class="switch-row__text"><strong>Bildirimler</strong><span>Görev bitince panelde uyar</span></div>
+              <button class="switch" role="switch" aria-checked="true" aria-label="Bildirimler" data-toggle="notify"></button>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <p style="font-size:var(--text-xs);color:var(--muted);line-height:1.7">
+            Panel gerçek TCP köprüsüne bağlanır: giriş, takım kurma, davet ve emote paketleri doğrudan oyun sunucusuna gider. Köprü adresini backend ayarlarından yönetebilirsin.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Emote picker modal -->
+<div class="modal-back" id="emote-modal" hidden>
+  <div class="modal panel" role="dialog" aria-modal="true" aria-labelledby="emote-modal-title">
+    <div class="modal__head">
+      <h2 id="emote-modal-title">Emote seç</h2>
+      <button class="btn btn--ghost btn--sm" id="btn-close-modal" aria-label="Kapat">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="search" style="margin-bottom:16px">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input class="input" id="modal-search" type="search" placeholder="Emote ara..." aria-label="Emote ara" />
+    </div>
+    <div class="modal__body">
+      <div class="emoji-grid" id="modal-grid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
